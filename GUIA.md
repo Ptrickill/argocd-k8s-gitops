@@ -1,6 +1,6 @@
 # Guía paso a paso: Argo CD + Kubernetes (GitOps)
 
-Ejecuta los comandos en orden. Donde veas **📸 CAPTURA N**, toma una captura de pantalla y
+Ejecuta los comandos en orden. Donde veas **CAPTURA N**, toma una captura de pantalla y
 guárdala en `capturas/` con el nombre indicado; cada una corresponde a un espacio en `INFORME_plantilla.md`.
 
 > Los comandos están escritos para **PowerShell (Windows)**. Cada comando va en una sola línea:
@@ -21,7 +21,7 @@ minikube version
 git --version
 ```
 
-📸 **CAPTURA 1**: versiones de las herramientas instaladas (`capturas/01-versiones.png`).
+**CAPTURA 1**: versiones de las herramientas instaladas (`capturas/01-versiones.png`).
 
 ![Captura 1 – Versiones](capturas/01-versiones.png)
 
@@ -39,7 +39,7 @@ git remote add origin https://github.com/Ptrickill/argocd-k8s-gitops.git
 git push -u origin main
 ```
 
-📸 **CAPTURA 2**: el repositorio en GitHub, marcado como **Public**, con la carpeta `k8s/` (`capturas/02-repo-github.png`).
+**CAPTURA 2**: el repositorio en GitHub, marcado como **Public**, con la carpeta `k8s/` (`capturas/02-repo-github.png`).
 
 ![Captura 2 – Repositorio en GitHub](capturas/02-repo-github.png)
 
@@ -60,7 +60,7 @@ Espera ~1 minuto y verifica que las métricas funcionan:
 kubectl top nodes
 ```
 
-📸 **CAPTURA 3**: `kubectl get nodes` (Ready) y `kubectl top nodes` con CPU y memoria (`capturas/03-cluster-metrics.png`).
+**CAPTURA 3**: `kubectl get nodes` (Ready) y `kubectl top nodes` con CPU y memoria (`capturas/03-cluster-metrics.png`).
 
 ![Captura 3 – Clúster y métricas](capturas/03-cluster-metrics.png)
 
@@ -97,7 +97,7 @@ kubectl get pods -n argocd
 
 > Si sale `namespaces "argocd" already exists`, no pasa nada: el namespace ya estaba creado.
 
-📸 **CAPTURA 4**: pods de Argo CD en estado `Running` (`capturas/04-argocd-pods.png`).
+**CAPTURA 4**: pods de Argo CD en estado `Running` (`capturas/04-argocd-pods.png`).
 
 ![Captura 4 – Pods de Argo CD](capturas/04-argocd-pods.png)
 
@@ -120,9 +120,9 @@ $p = kubectl -n argocd get secret argocd-initial-admin-secret -o jsonpath="{.dat
 
 Abre **https://localhost:8080** (acepta el aviso del certificado) y entra con el usuario `admin` y esa contraseña.
 
-> ⚠️ El repositorio es público: no subas capturas donde se vea la contraseña.
+> **Importante:** el repositorio es público: no subas capturas donde se vea la contraseña.
 
-📸 **CAPTURA 5**: pantalla inicial de Argo CD después de iniciar sesión, sin aplicaciones (`capturas/05-argocd-ui.png`).
+**CAPTURA 5**: pantalla inicial de Argo CD después de iniciar sesión, sin aplicaciones (`capturas/05-argocd-ui.png`).
 
 ![Captura 5 – Interfaz de Argo CD](capturas/05-argocd-ui.png)
 
@@ -141,14 +141,14 @@ Sync Policy **Automatic** con **Prune Resources** y **Self Heal** marcados, *Aut
 Repository URL `https://github.com/Ptrickill/argocd-k8s-gitops`, Revision `main`, Path `k8s` →
 Cluster `https://kubernetes.default.svc`, Namespace `webapp` → **CREATE**.
 
-📸 **CAPTURA 6**: la aplicación creada, con repositorio, revisión `main` y path `k8s` (`capturas/06-app-creada.png`).
+**CAPTURA 6**: la aplicación creada, con repositorio, revisión `main` y path `k8s` (`capturas/06-app-creada.png`).
 Recién creada puede salir unos segundos como *Degraded* mientras arrancan los Pods.
 
 ![Captura 6 – Aplicación creada](capturas/06-app-creada.png)
 
 Espera a que la aplicación quede **Healthy** y **Synced**.
 
-📸 **CAPTURA 7**: vista de árbol de `webapp` en estado Synced y Healthy, con Deployment, ReplicaSet, 2 Pods, Service y HPA (`capturas/07-app-synced.png`).
+**CAPTURA 7**: vista de árbol de `webapp` en estado Synced y Healthy, con Deployment, ReplicaSet, 2 Pods, Service y HPA (`capturas/07-app-synced.png`).
 
 ![Captura 7 – Aplicación Synced y Healthy](capturas/07-app-synced.png)
 
@@ -163,11 +163,11 @@ kubectl get pods -n webapp --show-labels
 kubectl get endpoints webapp-service -n webapp
 ```
 
-📸 **CAPTURA 8**: salida de `kubectl get deployment,rs,pods,svc,hpa` con 2/2 réplicas, el Service `NodePort 80:30080` y el HPA `2/5` (`capturas/08-kubectl-get.png`).
+**CAPTURA 8**: salida de `kubectl get deployment,rs,pods,svc,hpa` con 2/2 réplicas, el Service `NodePort 80:30080` y el HPA `2/5` (`capturas/08-kubectl-get.png`).
 
-> ⏳ **Pendiente.** Ejecuta solo el primer comando y captura la salida.
+> Ejecuta solo el primer comando y captura la salida.
 
-📸 **CAPTURA 9**: requests, limits y puerto del Deployment, y los endpoints del Service con las IPs de los 2 Pods (`capturas/09-describe-endpoints.png`).
+**CAPTURA 9**: requests, limits y puerto del Deployment, y los endpoints del Service con las IPs de los 2 Pods (`capturas/09-describe-endpoints.png`).
 
 ![Captura 9 – Pods, labels y endpoints](capturas/09-describe-endpoints.png)
 
@@ -186,7 +186,7 @@ Debe responder `OK!`.
 
 > En Windows con el driver Docker, `minikube service ...` deja un túnel abierto: no cierres esa terminal mientras pruebas.
 
-📸 **CAPTURA 10**: el navegador mostrando la respuesta `OK!` a través del NodePort (`capturas/10-app-nodeport.png`).
+**CAPTURA 10**: el navegador mostrando la respuesta `OK!` a través del NodePort (`capturas/10-app-nodeport.png`).
 
 ![Captura 10 – Aplicación accesible](capturas/10-app-nodeport.png)
 
@@ -213,13 +213,13 @@ kubectl get pods -n webapp
 kubectl top pods -n webapp
 ```
 
-📸 **CAPTURA 11**: `kubectl get hpa --watch` con la CPU por encima del 50 % y REPLICAS subiendo (`capturas/11-hpa-scale-up.png`).
+**CAPTURA 11**: `kubectl get hpa --watch` con la CPU por encima del 50 % y REPLICAS subiendo (`capturas/11-hpa-scale-up.png`).
 
 ![Captura 11 – HPA escalando hacia arriba](capturas/11-hpa-scale-up.png)
 
 ![Captura 11b – HPA, generador de carga y pods a la vez](capturas/11b-hpa-con-carga.png)
 
-📸 **CAPTURA 12**: más de 2 Pods en `Running`, en Argo CD y en kubectl (`capturas/12-pods-escalados-argocd.png`).
+**CAPTURA 12**: más de 2 Pods en `Running`, en Argo CD y en kubectl (`capturas/12-pods-escalados-argocd.png`).
 
 ![Captura 12 – 5 Pods en Argo CD](capturas/12-pods-escalados-argocd.png)
 
@@ -231,9 +231,7 @@ Detén la carga con **Ctrl+C** en la terminal 2. El HPA espera ~5 minutos (venta
 kubectl get hpa webapp-hpa -n webapp
 ```
 
-📸 **CAPTURA 13**: `kubectl get hpa` con CPU baja y REPLICAS de vuelta en 2 (`capturas/13-hpa-scale-down.png`).
-
-> ⏳ **Pendiente.**
+**CAPTURA 13**: `kubectl get hpa` con CPU baja y REPLICAS de vuelta en 2 (`capturas/13-hpa-scale-down.png`).
 
 ```powershell
 kubectl describe hpa webapp-hpa -n webapp
@@ -241,9 +239,9 @@ kubectl describe hpa webapp-hpa -n webapp
 
 En la sección *Events* aparecen `New size: 3`, `New size: 5` y `New size: 2`.
 
-📸 **CAPTURA 14**: Events del HPA con los escalados hacia arriba y hacia abajo (`capturas/14-hpa-events.png`).
+**CAPTURA 14**: Events del HPA con los escalados hacia arriba y hacia abajo (`capturas/14-hpa-events.png`).
 
-> ⏳ **Pendiente.** Kubernetes borra los eventos después de ~1 hora: captúralo cuanto antes.
+> Kubernetes borra los eventos después de ~1 hora: captúralo cuanto antes.
 
 ---
 
@@ -277,11 +275,11 @@ No pulses SYNC: debe sincronizar solo.
 kubectl get pods -n webapp --show-labels
 ```
 
-📸 **CAPTURA 15**: el commit subido a GitHub (`capturas/15-commit-push.png`).
+**CAPTURA 15**: el commit subido a GitHub (`capturas/15-commit-push.png`).
 
 ![Captura 15 – Commit y push](capturas/15-commit-push.png)
 
-📸 **CAPTURA 16**: Argo CD sincronizado con el nuevo commit (el mismo hash que en GitHub) y un ReplicaSet nuevo con Pods recreados (`capturas/16-auto-sync.png`).
+**CAPTURA 16**: Argo CD sincronizado con el nuevo commit (el mismo hash que en GitHub) y un ReplicaSet nuevo con Pods recreados (`capturas/16-auto-sync.png`).
 
 ![Captura 16 – Sincronización automática](capturas/16-auto-sync.png)
 
@@ -303,9 +301,7 @@ kubectl delete service webapp-service -n webapp
 
 En pocos segundos el Service vuelve a aparecer en la terminal 1, con `AGE` reiniciado.
 
-📸 **CAPTURA 17**: el Service recreado automáticamente (`capturas/17-self-heal.png`).
-
-> ⏳ **Pendiente.**
+**CAPTURA 17**: el Service recreado automáticamente (`capturas/17-self-heal.png`).
 
 ### 9.3 Prune (opcional)
 

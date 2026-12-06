@@ -218,8 +218,6 @@ A partir de los manifiestos de `k8s/`, Argo CD creó en el namespace `webapp`:
 
 ![Captura 8 – Deployment, ReplicaSet, Pods, Service y HPA](capturas/08-kubectl-get.png)
 
-> ⏳ Captura pendiente: `kubectl get deployment,rs,pods,svc,hpa -n webapp -o wide`.
-
 El Deployment muestra `MinimumReplicasAvailable` con 2/2 réplicas, los Pods llevan las labels
 `app=webapp,tier=frontend` y el Service tiene como endpoints las IPs de los dos Pods
 (`10.244.0.24:80` y `10.244.0.25:80`).
@@ -255,11 +253,7 @@ Pasada esa ventana, el HPA redujo las réplicas al mínimo:
 
 ![Captura 13 – HPA de vuelta en 2 réplicas](capturas/13-hpa-scale-down.png)
 
-> ⏳ Captura pendiente: `kubectl get hpa webapp-hpa -n webapp`.
-
 ![Captura 14 – Eventos del HPA](capturas/14-hpa-events.png)
-
-> ⏳ Captura pendiente: `kubectl describe hpa webapp-hpa -n webapp` (eventos `New size: 3`, `New size: 5` y `New size: 2`).
 
 | Momento | % CPU | Réplicas |
 |---|---|---|
@@ -294,8 +288,6 @@ Se borró a mano el Service con `kubectl delete service webapp-service -n webapp
 la diferencia con Git y lo volvió a crear automáticamente en segundos.
 
 ![Captura 17 – Service recreado tras borrarlo manualmente](capturas/17-self-heal.png)
-
-> ⏳ Captura pendiente.
 
 ## 10. Conclusiones
 
