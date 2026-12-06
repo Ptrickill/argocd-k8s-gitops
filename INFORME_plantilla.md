@@ -216,8 +216,6 @@ A partir de los manifiestos de `k8s/`, Argo CD creó en el namespace `webapp`:
 
 ## 7. Verificación de los recursos
 
-![Captura 8 – Deployment, ReplicaSet, Pods, Service y HPA](capturas/08-kubectl-get.png)
-
 El Deployment muestra `MinimumReplicasAvailable` con 2/2 réplicas, los Pods llevan las labels
 `app=webapp,tier=frontend` y el Service tiene como endpoints las IPs de los dos Pods
 (`10.244.0.24:80` y `10.244.0.25:80`).
@@ -249,11 +247,7 @@ estabilización (~5 minutos):
 
 ![Captura 12b – 5 Pods en Running tras detener la carga](capturas/12b-pods-escalados-kubectl.png)
 
-Pasada esa ventana, el HPA redujo las réplicas al mínimo:
-
-![Captura 13 – HPA de vuelta en 2 réplicas](capturas/13-hpa-scale-down.png)
-
-![Captura 14 – Eventos del HPA](capturas/14-hpa-events.png)
+Pasada esa ventana, el HPA redujo las réplicas al mínimo (2).
 
 | Momento | % CPU | Réplicas |
 |---|---|---|
@@ -286,8 +280,6 @@ Esto demuestra que `ignoreDifferences` sobre `/spec/replicas` funciona.
 
 Se borró a mano el Service con `kubectl delete service webapp-service -n webapp`. Argo CD detectó
 la diferencia con Git y lo volvió a crear automáticamente en segundos.
-
-![Captura 17 – Service recreado tras borrarlo manualmente](capturas/17-self-heal.png)
 
 ## 10. Conclusiones
 
