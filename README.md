@@ -14,6 +14,9 @@ sincroniza automáticamente con el clúster (Automated Sync con `prune` y `selfH
 │   └── hpa.yml          # HPA autoscaling/v2: min 2, max 5, CPU 50 %
 ├── argocd/
 │   └── application.yml  # Application de Argo CD (path: k8s, sync automático)
+├── capturas/            # Evidencias (capturas de pantalla) usadas en el informe
+├── GUIA.md              # Guía paso a paso (comandos para PowerShell)
+├── INFORME_plantilla.md # Informe de la práctica
 └── README.md
 ```
 
@@ -31,29 +34,29 @@ ignora ese campo (`ignoreDifferences`) para que `selfHeal` no lo devuelva a 2 mi
 
 ## Requisitos
 
-- Docker, `kubectl`, `minikube` (o `kind`)
+- Docker Desktop (abierto), `kubectl`, `minikube` (o `kind`)
 - Metrics Server en el clúster (necesario para el HPA)
 - Argo CD instalado en el namespace `argocd`
 
-## Uso rápido
+## Uso rápido (PowerShell)
 
-```bash
+```powershell
 minikube start --cpus=2 --memory=4096
 minikube addons enable metrics-server
 
 kubectl create namespace argocd
-kubectl apply -n argocd --server-side --force-conflicts \
-  -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl apply -n argocd --server-side --force-conflicts -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+kubectl wait --for=condition=available deployment --all -n argocd --timeout=300s
 
-# Editar argocd/application.yml con la URL de este repo y luego:
 kubectl apply -f argocd/application.yml
 
 kubectl get all,hpa -n webapp
 minikube service webapp-service -n webapp --url
 ```
 
-La guía completa paso a paso está en `GUIA.md`.
+La guía completa paso a paso está en [GUIA.md](GUIA.md) y el informe con las evidencias en
+[INFORME_plantilla.md](INFORME_plantilla.md).
 
 ## Autor
 
-<Tu nombre> · Procesos de Software
+Daniel Diaz · Procesos de Software

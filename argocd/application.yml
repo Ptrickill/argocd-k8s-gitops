@@ -6,8 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    # CAMBIA <TU_USUARIO> por tu usuario de GitHub
-    repoURL: https://github.com/<TU_USUARIO>/argocd-k8s-gitops.git
+    repoURL: https://github.com/Ptrickill/argocd-k8s-gitops
     targetRevision: main
     path: k8s                    # carpeta donde están los manifiestos
   destination:
