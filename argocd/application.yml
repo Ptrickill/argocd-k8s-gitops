@@ -1,0 +1,29 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: webapp
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # CAMBIA <TU_USUARIO> por tu usuario de GitHub
+    repoURL: https://github.com/<TU_USUARIO>/argocd-k8s-gitops.git
+    targetRevision: main
+    path: k8s                    # carpeta donde están los manifiestos
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: webapp
+  syncPolicy:
+    automated:
+      prune: true                # borra del clúster lo que se elimine del repo
+      selfHeal: true             # revierte cambios manuales hechos en el clúster
+    syncOptions:
+      - CreateNamespace=true
+      - RespectIgnoreDifferences=true
+  # El HPA cambia spec.replicas del Deployment. Sin esto, selfHeal lo
+  # devolvería a 2 en cada sincronización y "pelearía" con el HPA.
+  ignoreDifferences:
+    - group: apps
+      kind: Deployment
+      jsonPointers:
+        - /spec/replicas

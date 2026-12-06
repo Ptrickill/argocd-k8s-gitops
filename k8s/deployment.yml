@@ -1,0 +1,39 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: webapp
+  labels:
+    app: webapp
+    tier: frontend
+spec:
+  replicas: 2                     # réplicas iniciales (luego las gestiona el HPA)
+  selector:
+    matchLabels:
+      app: webapp                 # debe coincidir con las labels del template
+  template:
+    metadata:
+      labels:
+        app: webapp
+        tier: frontend
+    spec:
+      containers:
+        - name: webapp
+          # Aplicación web PHP/Apache que consume CPU en cada petición.
+          # Es la imagen oficial de ejemplo de Kubernetes para probar el HPA.
+          image: registry.k8s.io/hpa-example
+          ports:
+            - name: http
+              containerPort: 80   # puerto expuesto por la aplicación
+          resources:
+            requests:
+              cpu: 200m           # el HPA calcula el % de uso sobre este valor
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
