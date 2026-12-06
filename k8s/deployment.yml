@@ -15,6 +15,7 @@ spec:
       labels:
         app: webapp
         tier: frontend
+        version: v2
     spec:
       containers:
         - name: webapp
